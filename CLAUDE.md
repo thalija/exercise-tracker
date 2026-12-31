@@ -1,6 +1,6 @@
 # Exercise tracker
 
-A CS290 course project: add, edit and delete exercises.
+A course project: add, edit and delete exercises.
 `Rest/` is an Express and Mongoose API. `React/` is a Vite app that sends `/exercises` to the API on port 3000.
 
 ## Commands

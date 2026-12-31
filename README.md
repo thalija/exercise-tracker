@@ -9,8 +9,8 @@ You need Docker and Node.js 22 or later.
 Start the database and the API:
 
 ```bash
-git clone https://github.com/thalija/cs290-my-portfolio.git
-cd cs290-my-portfolio
+git clone https://github.com/thalija/exercise-tracker.git
+cd exercise-tracker
 docker compose up -d --wait
 cd Rest
 cp .env.example .env
@@ -18,7 +18,7 @@ npm install
 npm start
 ```
 
-In a second terminal, start the React app from the `cs290-my-portfolio` folder:
+In a second terminal, start the React app from the `exercise-tracker` folder:
 
 ```bash
 cd React
