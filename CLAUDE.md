@@ -5,7 +5,8 @@ A course project: add, edit and delete exercises.
 
 ## Commands
 
-- Database: `docker compose up -d --wait` in this folder
+- Database: `docker compose up -d --wait` in this folder. It loads `db/sample-exercises.js` the first time.
+- After changing the sample data: `docker compose down -v`, then start the database again
 - API, in `Rest/`: `cp .env.example .env`, `npm install`, then `npm start`
 - App, in `React/`: `npm install`, then `npm run dev`
 - API tests, in `Rest/`: `npm test`. They need the database running and use a separate one, `exercises_test`.

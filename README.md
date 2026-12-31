@@ -30,7 +30,7 @@ npm install
 npm run dev
 ```
 
-Open the address that Vite prints, usually http://localhost:5173.
+Open the address that Vite prints, usually http://localhost:5173. The list starts with four sample exercises.
 
 The app has no login, so the API accepts connections only from your own computer.
 
