@@ -1,11 +1,12 @@
 {
-  "name": "assignment7",
+  "name": "exercise-tracker-api",
   "version": "1.0.0",
   "description": "",
   "main": "exercise_controller.mjs",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1",
-    "start": "nodemon users_controller.mjs"
+    "start": "node exercise_controller.mjs",
+    "dev": "node --watch exercise_controller.mjs",
+    "test": "node --test --test-timeout=30000 --test-force-exit"
   },
   "author": "",
   "license": "ISC",
@@ -13,7 +14,10 @@
     "dotenv": "^16.4.5",
     "express": "^4.19.2",
     "express-async-handler": "^1.2.0",
-    "mongoose": "^8.5.1",
-    "nodemon": "^3.1.4"
+    "mongoose": "^9.14.2"
+  },
+  "private": true,
+  "engines": {
+    "node": ">=22"
   }
 }

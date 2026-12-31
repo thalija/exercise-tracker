@@ -1,63 +1,48 @@
-// Get the mongoose object
 import mongoose from 'mongoose';
-import 'dotenv/config';
 
-const CONTACT_CLASS = 'Exercise';
-let connection = undefined;
-let Exercise = undefined;
+const exerciseSchema = new mongoose.Schema({
+    name: { type: String, required: true },
+    reps: { type: Number, required: true },
+    weight: { type: Number, required: true },
+    unit: { type: String, required: true },
+    date: { type: String, required: true }
+}, { collection: 'exercises' });
+
+const Exercise = mongoose.model('Exercise', exerciseSchema);
+
 /**
  * This function connects to the MongoDB server.
  */
-async function connect(){
-    try{
-        await mongoose.connect(process.env.MONGODB_CONNECT_STRING);
-        connection = mongoose.connection;
-        console.log("Successfully connected to MongoDB using Mongoose!");
-        Exercise = createModel();
-    } catch(err){
-        console.log(err);
-        throw Error(`Could not connect to MongoDB ${err.message}`)
+async function connect() {
+    const url = process.env.MONGODB_CONNECT_STRING;
+    if (!url) {
+        throw new Error('MONGODB_CONNECT_STRING is missing. Copy .env.example to .env.');
     }
+    await mongoose.connect(url, { serverSelectionTimeoutMS: 5000 });
+    console.log('Successfully connected to MongoDB using Mongoose!');
 }
 
-function createModel(){
-    const contactSchema = mongoose.Schema({
-        name: {type: String, required: true},
-        reps: {type: Number, required: true},
-        weight: {type: Number, required: true},
-        unit: {type: String, required: true},
-        date: {type: String, required: true}
-    }, {collection: 'exercises'});
-    return mongoose.model(CONTACT_CLASS, contactSchema);
+async function createExercise(exercise) {
+    return Exercise.create(exercise);
 }
 
-async function createExercie(name, reps, weight, unit, date){
-    const newExercise = new Exercise({name: name, reps: reps, weight: weight, unit: unit, date: date});
-    return newExercise.save();
-}
-
-async function getAllExercises(){
+async function getAllExercises() {
     return Exercise.find();
 }
 
-async function findExerciseByID(_id){
-    const query = await Exercise.findById(_id);
-    return query;
+async function findExerciseById(id) {
+    return Exercise.findById(id);
 }
 
-async function editExerciseById(_id, update){
-    const result = await Exercise.updateOne({_id: _id}, update);
-    if (result === null) {
-        return null;
-    } else {
-       const updatedDoc = await Exercise.findById(_id);
-       return updatedDoc;
-    }
+/** Returns the updated exercise, or null if there is none with this ID. */
+async function editExerciseById(id, exercise) {
+    return Exercise.findByIdAndUpdate(id, exercise, { returnDocument: 'after' });
 }
 
-async function deleteExerciseById(_id){
-    const result = await Exercise.deleteOne({_id: _id});
+/** Returns how many exercises were deleted: 0 or 1. */
+async function deleteExerciseById(id) {
+    const result = await Exercise.deleteOne({ _id: id });
     return result.deletedCount;
 }
 
-export {connect, createExercie, getAllExercises, findExerciseByID, editExerciseById, deleteExerciseById};
+export { connect, createExercise, getAllExercises, findExerciseById, editExerciseById, deleteExerciseById };

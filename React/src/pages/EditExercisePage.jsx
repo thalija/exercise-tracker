@@ -1,64 +1,48 @@
-import { useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useState, useEffect } from 'react';
+import { Link, useNavigate, useParams } from 'react-router-dom';
+import ExerciseForm from '../components/ExerciseForm';
 
+function EditExercisePage() {
+    const { id } = useParams();
+    const navigate = useNavigate();
+    const [exercise, setExercise] = useState(null);
+    const [failed, setFailed] = useState(false);
 
-export const EditExercisePage = ({exerciseToEdit}) =>  { 
-        const [name, setName] = useState(exerciseToEdit.name);
-        const [reps, setReps] = useState(exerciseToEdit.reps);
-        const [weight, setWeight] = useState(exerciseToEdit.weight);
-        const [unit, setUnit] = useState(exerciseToEdit.unit);
-        const [date, setDate] = useState(exerciseToEdit.date);
-    
-        const navigate = useNavigate();
-    
-        const editExercies = async () => {
-            const editedExercise = {name, reps, weight, unit, date}
-            const response = await fetch(
-                 `/exercises/${exerciseToEdit._id}`, {
-                    method: 'PUT',
-                    headers: {'content-type': 'application/json'},
-                    body: JSON.stringify(editedExercise)
-                }
-            );
-            if (response.status === 200){
-                alert("Successfully edited exercise")
-            } else {
-                alert("Failed to edit exercise.")
+    // Load by ID, so the page also works after a refresh or from a bookmark.
+    useEffect(() => {
+        const loadExercise = async () => {
+            const response = await fetch(`/exercises/${id}`);
+            if (!response.ok) {
+                throw new Error(`The API returned ${response.status}`);
             }
-            navigate('/')
+            setExercise(await response.json());
         };
-    
-        return (
-            <div>
-                <h2>Edit Exercise</h2>
-                <input
-                    type="text"
-                    value={name}
-                    onChange={e => setName(e.target.value)} />
-                <input
-                    type="number"
-                    value={reps}
-                    onChange={e => setReps(e.target.valueAsNumber)} />
-                <input
-                    type="number"
-                    value={weight}
-                    onChange={e => setWeight(e.target.valueAsNumber)} />    
-                <select value={unit} onChange={e => setUnit(e.target.value)}>                  
-                    <option value="kgs">kgs</option>
-                    <option value="lbs">lbs</option>         
-                </select> 
-                <input
-                    type="text"
-                    value={date}
-                    onChange={e => setDate(e.target.value)} /> 
-                       
-                <button className="save-button" onClick={editExercies}>Edit</button>
+        loadExercise().catch(() => setFailed(true));
+    }, [id]);
 
-                <footer className="set-footer">
-                <p>© 2025 Ahmed Thalij</p>
-                </footer>
-            </div>
-        );
+    const editExercise = async changes => {
+        const response = await fetch(`/exercises/${id}`, {
+            method: 'PUT',
+            headers: { 'content-type': 'application/json' },
+            body: JSON.stringify(changes)
+        });
+        if (response.status !== 200) {
+            return false;
+        }
+        navigate('/');
+        return true;
+    };
+
+    if (failed) {
+        return <p className="error" role="alert">This exercise could not be loaded. <Link to="/">Back to the list</Link></p>;
+    }
+
+    return (
+        <>
+            <h2>Edit exercise</h2>
+            {exercise && <ExerciseForm exercise={exercise} onSave={editExercise} />}
+        </>
+    );
 }
 
 export default EditExercisePage;

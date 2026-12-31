@@ -6,9 +6,7 @@ export default defineConfig({
   plugins: [react()],
   server: {
     proxy: {
-    '/exercises': {
-      target: 'http://localhost:3000'
-      } 
+      '/exercises': { target: 'http://127.0.0.1:3000' }
     }
   }
 })

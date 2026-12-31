@@ -1,0 +1,20 @@
+name: exercise-tracker
+
+services:
+  db:
+    image: mongo:8.0
+    ports:
+      - "127.0.0.1:27017:27017"
+    volumes:
+      - db-data:/data/db
+      - ./db/sample-exercises.js:/docker-entrypoint-initdb.d/sample-exercises.js:ro
+    healthcheck:
+      # While the sample data loads, MongoDB answers only on localhost.
+      # Checking the container's own name waits until it is really ready.
+      test: ["CMD-SHELL", "mongosh --quiet \"mongodb://$$HOSTNAME:27017/?serverSelectionTimeoutMS=2000\" --eval \"db.adminCommand('ping')\""]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+volumes:
+  db-data:
