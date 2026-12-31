@@ -4,9 +4,9 @@
   "description": "",
   "main": "exercise_controller.mjs",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1",
     "start": "node exercise_controller.mjs",
-    "dev": "nodemon exercise_controller.mjs"
+    "dev": "node --watch exercise_controller.mjs",
+    "test": "node --test --test-timeout=30000 --test-force-exit"
   },
   "author": "",
   "license": "ISC",
@@ -17,7 +17,7 @@
     "mongoose": "^9.14.2"
   },
   "private": true,
-  "devDependencies": {
-    "nodemon": "^3.1.4"
+  "engines": {
+    "node": ">=22"
   }
 }

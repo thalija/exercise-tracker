@@ -8,8 +8,9 @@ A course project: add, edit and delete exercises.
 - Database: `docker compose up -d --wait` in this folder
 - API, in `Rest/`: `cp .env.example .env`, `npm install`, then `npm start`
 - App, in `React/`: `npm install`, then `npm run dev`
-- Build: `npm run build` in `React/`
-- API examples: `Rest/a9-test-requests.http`
+- API tests, in `Rest/`: `npm test`. They need the database running and use a separate one, `exercises_test`.
+- Checks, in `React/`: `npm run lint` and `npm run build`
+- API examples: `Rest/test-requests.http`
 
 ## API contract
 
@@ -21,7 +22,8 @@ A course project: add, edit and delete exercises.
 ## Code
 
 - ES modules. Database code stays in `exercise_model.mjs` and routes stay in `exercise_controller.mjs`.
-- Validate on the server, even when the form already checks.
+- Validate on the server in `validate_exercise.mjs`, even when the form already checks.
+- Adding and editing share `components/ExerciseForm.jsx`.
 - Ask before adding a package.
 
 ## Workflow

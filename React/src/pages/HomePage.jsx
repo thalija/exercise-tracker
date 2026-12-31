@@ -1,53 +1,40 @@
-import { Link } from "react-router-dom";
-import ExerciseCollection from "../components/ExerciseCollection";
 import { useState, useEffect } from 'react';
-import { useNavigate } from "react-router-dom";
+import { Link } from 'react-router-dom';
+import ExerciseCollection from '../components/ExerciseCollection';
 
-function HomePage( {setExerciseToEdit } ){
-    const [exercises, setExercises] = useState([]);
-    const navigate = useNavigate();
+function HomePage() {
+    const [exercises, setExercises] = useState(null);
+    const [error, setError] = useState('');
 
-    const loadExercises = async () => {
-        const response = await fetch('/exercises');
-        const data = await response.json();
-        setExercises(data);
-    }
-
-    useEffect( () => {
-        loadExercises();
+    useEffect(() => {
+        const loadExercises = async () => {
+            const response = await fetch('/exercises');
+            if (!response.ok) {
+                throw new Error(`The API returned ${response.status}`);
+            }
+            setExercises(await response.json());
+        };
+        loadExercises().catch(() => setError('Could not load your exercises. Check that the API is running.'));
     }, []);
 
-     const onDelete = async (_id) => {
-            const response = await fetch(`/exercises/${_id}`, { method: 'DELETE' });
-            if (response.status === 204) {
-              setExercises(exercises.filter( ex => ex._id !== _id))  
-            } else {
-              alert(`Failed to delete movie with id = ${_id}`)
-            }
-          }
+    const onDelete = async ({ _id, name }) => {
+        const response = await fetch(`/exercises/${_id}`, { method: 'DELETE' }).catch(() => null);
+        if (response?.status === 204) {
+            setExercises(current => current.filter(exercise => exercise._id !== _id));
+            setError('');
+        } else {
+            setError(`Could not delete ${name}. Please try again.`);
+        }
+    };
 
-    const onEdit = async exerciseToEdit => {
-        console.log(`this call from onEdit function + ${exerciseToEdit._id}`)
-        setExerciseToEdit(exerciseToEdit);
-        navigate("/edit-exercise");
-    }
-
-    const addExercise= () => {
-        navigate("/add-exercise")
-    }
     return (
         <>
-        <div className="page-container">
-            <h1>Exercises Tracker</h1>
-            <p>Full Stack MERN App Demonstration</p>
-        </div>
-        <button className="create-button" onClick={addExercise}>Create Exercise</button>
-        <ExerciseCollection exercises={exercises} onDelete={onDelete} onEdit={onEdit}></ExerciseCollection>
-        <footer className="set-footer">
-            <p>© 2025 Ahmed Thalij</p>
-        </footer>
+            {error && <p className="error" role="alert">{error}</p>}
+            <Link className="button" to="/add-exercise">Add exercise</Link>
+            {exercises?.length > 0 && <ExerciseCollection exercises={exercises} onDelete={onDelete} />}
+            {exercises?.length === 0 && <p>No exercises yet. Add your first one.</p>}
         </>
-    )
+    );
 }
 
 export default HomePage;

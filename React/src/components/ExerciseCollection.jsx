@@ -1,6 +1,6 @@
 import Exercise from './Exercise';
 
-function ExerciseCollection({ exercises , onDelete, onEdit}) {
+function ExerciseCollection({ exercises, onDelete }) {
     return (
         <table>
             <thead>
@@ -8,16 +8,14 @@ function ExerciseCollection({ exercises , onDelete, onEdit}) {
                     <th>Name</th>
                     <th>Reps</th>
                     <th>Weight</th>
-                    <th>Unit</th>
                     <th>Date</th>
-                    <th></th>
-                    <th></th>
+                    <th>Actions</th>
                 </tr>
             </thead>
             <tbody>
-            {exercises.map((exercise, i) => <Exercise exercise={exercise} onDelete={onDelete} onEdit={onEdit} key={i}/>)}
+                {exercises.map(exercise => <Exercise exercise={exercise} onDelete={onDelete} key={exercise._id} />)}
             </tbody>
-        </table>       
+        </table>
     );
 }
 
